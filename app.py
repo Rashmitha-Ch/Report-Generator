@@ -5,13 +5,11 @@ from pypdf import PdfReader
 from docx import Document
 from google import genai
 from google.genai.errors import APIError
-from dotenv import load_dotenv
-load_dotenv()
 
 # --- 1. CONFIGURATION ---
 try:
     # Use the environment variable, or prompt the user if not set
-    API_KEY = os.environ.get("GEMINI_API_KEY")
+    API_KEY = st.secrets.get("GEMINI_API_KEY")
     if API_KEY:
         st.session_state.client = genai.Client(api_key=API_KEY)
     else:
@@ -79,9 +77,9 @@ def generate_consolidated_report(full_text, client):
     # A single prompt that tells the model to synthesize the information.
     # The model can handle very large inputs, minimizing the need for complex chunking for a POC.
     prompt = f"""
-    You are an expert report generation AI. Your task is to analyze the following collected text from multiple documents.
+    You are a helpful assistant who explains complex topics simply. Your task is to analyze the following collected text from multiple documents.
     
-    Generate a **comprehensive, consolidated report** in Markdown format.
+    Generate a **simple, easy-to-read summary report** in Markdown format. Use only clear, common, everyday words and short sentences. Avoid complex jargon.
     
     The report MUST have the following sections, using Markdown Level 1 Headings (`#`):
     1.  # Executive Summary (A brief, high-level overview).
